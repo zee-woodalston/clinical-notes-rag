@@ -1,6 +1,6 @@
 # Clinical Notes Question Answering
 
-[![CI](https://github.com/zerowood/clinical-notes-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/zerowood/clinical-notes-rag/actions/workflows/ci.yml)
+[![CI](https://github.com/zee-woodalston/clinical-notes-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/zee-woodalston/clinical-notes-rag/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Data](https://img.shields.io/badge/data-100%25%20synthetic-brightgreen)
@@ -20,7 +20,7 @@ its minimum.
 > what the design covers and what it does not.
 
 This is the unstructured-text companion to my
-[healthcare-analytics-pipeline](https://github.com/zerowood/healthcare-analytics-pipeline),
+[healthcare-analytics-pipeline](https://github.com/zee-woodalston/healthcare-analytics-pipeline),
 which covers warehousing, data quality and readmission risk on structured data.
 
 ---
@@ -80,7 +80,7 @@ de-identified copy.
 ## Quick start
 
 ```bash
-git clone https://github.com/zerowood/clinical-notes-rag.git
+git clone https://github.com/zee-woodalston/clinical-notes-rag.git
 cd clinical-notes-rag
 make install          # virtualenv + package + dev tools + pre-commit hooks
 make run              # generate, de-identify, index, evaluate: about a minute

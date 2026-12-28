@@ -9,7 +9,7 @@ description = "Clinical notes question answering with PHI de-identification, cit
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "zerowood" }]
+authors = [{ name = "zee-woodalston" }]
 keywords = ["healthcare", "nlp", "de-identification", "rag", "evaluation"]
 classifiers = [
   "Programming Language :: Python :: 3",
