@@ -1,0 +1,60 @@
+# Pipeline configuration.
+# Every value can be overridden with an environment variable using ${VAR:-default}.
+# See .env.example for the full list of supported variables.
+
+project_name: clinical-notes-rag
+environment: ${CNR_ENV:-local}
+log_level: ${CNR_LOG_LEVEL:-INFO}
+
+paths:
+  data_dir: ${CNR_DATA_DIR:-data}
+  artifacts_dir: ${CNR_ARTIFACTS_DIR:-artifacts}
+
+generator:
+  seed: ${CNR_SEED:-42}
+  n_patients: ${CNR_N_PATIENTS:-400}
+
+deid:
+  # Hospitals the tagger learns from, tunes on, and is finally tested on. The test
+  # hospital has its own templates, date formats and staff names.
+  train_hospitals: [northside, riverbend]
+  dev_hospital: lakeshore
+  test_hospital: summit
+  # Share of training-hospital patients held back for an in-distribution comparison.
+  heldout_fraction: 0.25
+  # Labeled notes from the new hospital added to training, to show what onboarding costs.
+  # The last value is used for the final model. Those patients are never in the test set.
+  onboarding_notes: [0, 10, 25, 50]
+  # Over-redaction budget: the tagger uses the lowest threshold that keeps this precision
+  # on the dev hospital, because a missed identifier costs more than a lost word.
+  min_precision: 0.98
+  # Keys the date shift and the pseudonyms. Set a real secret outside local use.
+  secret: ${CNR_DEID_SECRET:-local-demo-only}
+  max_shift_days: 365
+
+retrieval:
+  # bm25 | dense | hybrid
+  mode: ${CNR_RETRIEVAL_MODE:-hybrid}
+  expand_queries: true
+  top_k: 5
+  dense_dimensions: 128
+  rrf_k: 60
+
+answer:
+  # extractive (offline, deterministic) | claude (needs the `llm` extra and an API key)
+  provider: ${CNR_ANSWER_PROVIDER:-extractive}
+  model: ${CNR_LLM_MODEL:-claude-opus-5-6}
+  max_tokens: 4000
+  # The extractive answerer abstains below this. `cnrag evaluate` reports the value that
+  # the dev questions would pick, so drift between the two is visible.
+  min_confidence: 0.3
+
+# `cnrag evaluate` exits non-zero, and CI fails, when a result crosses one of these.
+gates:
+  min_deid_recall: 0.98
+  min_deid_precision: 0.95
+  min_clinical_retention: 0.98
+  min_retrieval_recall: 0.70
+  min_answer_accuracy: 0.45
+  min_precision_when_answering: 0.80
+  min_abstention_recall: 0.90
